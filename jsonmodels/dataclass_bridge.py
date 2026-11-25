@@ -1,6 +1,7 @@
 from dataclasses import dataclass, fields as dataclass_fields
+from typing import Any
 from jsonmodels import fields, parsers, errors
-from jsonmodels.errors import FieldValidationError, ValidatorError, RequiredFieldError
+from jsonmodels.errors import BadTypeError, FieldValidationError, ValidatorError, RequiredFieldError
 import inspect
 
 
@@ -13,8 +14,11 @@ class DataClassBridge:
         return parsers.to_struct(self)
 
     @classmethod
-    def from_struct(cls, struct: dict, target_cls=None):
+    def from_struct(cls, struct: Any, target_cls=None):
         """Create an instance and populate it from a struct."""
+        if struct is None or not isinstance(struct, dict):
+            raise BadTypeError(struct, (dict,), False)
+
         values = struct.copy()
         kwargs = {}
 
