@@ -186,7 +186,7 @@ class MaxValidationError(ValidatorError):
 class EnumError(ValidatorError):
     """ Error raised by the Enum validator """
 
-    def __init__(self, value: any, choices: List[any]):
+    def __init__(self, value: Any, choices: List[Any]):
         """
         :param value: The given value.
         :param choices: The allowed choices.
