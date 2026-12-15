@@ -66,10 +66,12 @@ class DataClassBridge:
         for name, structure_name, field in fields:
             if structure_name in values:
                 clean_value = field.parse_value(values.pop(structure_name))
+                field.validate(clean_value)
                 setattr(self, name, clean_value)
         for name, _, field in fields:
             if name in values:
                 clean_value = field.parse_value(values.pop(name))
+                field.validate(clean_value)
                 setattr(self, name, clean_value)
 
     @classmethod
