@@ -6,6 +6,19 @@ import inspect
 
 
 class DataClassBridge:
+    """
+    An alternative to `Base` which supports compatibility with Python's
+    dataclasses.
+
+    Type checkers can understand and type check models which use this base
+    class.
+
+    Subclasses must use the `dataclass` decorator. Each field must add field
+    metadata with key `jsonmodel` and value the traditional field instance.
+    The type annotation of each field should match the Python type of the
+    assocated field beign used.
+    """
+
     _cache_key = None   # Mark this class as dataclass-based, not jsonmodel-based.
 
     def to_struct(self):
