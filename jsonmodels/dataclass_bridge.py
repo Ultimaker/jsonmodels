@@ -39,7 +39,9 @@ class DataClassBridge:
             if required_field_name not in kwargs:
                 raise FieldValidationError(target_cls.__name__, required_field_name, None, RequiredFieldError())
 
-        return target_cls(**kwargs)
+        instance = target_cls(**kwargs)
+        instance.validate()
+        return instance
 
     @classmethod
     def __get_required_fields(cls) -> list[str]:
