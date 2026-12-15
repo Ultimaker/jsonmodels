@@ -1,11 +1,10 @@
-from dataclasses import dataclass, fields as dataclass_fields
+from dataclasses import fields as dataclass_fields
 from typing import Any
 from jsonmodels import fields, parsers, errors
 from jsonmodels.errors import BadTypeError, FieldValidationError, ValidatorError, RequiredFieldError
 import inspect
 
 
-@dataclass
 class DataClassBridge:
     _cache_key = None   # Mark this class as dataclass-based, not jsonmodel-based.
 
